@@ -2,6 +2,27 @@
 
 Releases are tagged `vX.Y.Z.YYMMDD`: the pi version they ship, then the build date (UTC). A new pi version changes `X.Y.Z`; updates to plugins, packaging or the launcher only change the date. Releases before v1.5.0.261110 used `vX.Y.Z-N`.
 
+## v1.8.0.261207 - 2026-12-07
+
+<!-- upstream:auto -->
+Updates the bundled components. Existing installs (v1.5.0.261110 or later) can run `pi update` (Windows: `update.bat`, Linux and macOS: `update.sh`).
+
+### Downloads
+
+| File | Platform | Shell tool for the model |
+|---|---|---|
+| `PiPortable-windows-x64.zip` | Windows x64 | `powershell` |
+| `PiPortable-linux-x64.tar.gz` | Linux x86_64 (glibc) | `bash` |
+| `PiPortable-linux-arm64.tar.gz` | Linux aarch64 (glibc) | `bash` |
+| `PiPortable-darwin-arm64.tar.gz` | macOS, Apple Silicon | `bash` |
+| `PiPortable-darwin-x64.tar.gz` | macOS, Intel | `bash` |
+
+Check downloads against `SHA256SUMS`. `SHA256SUMS.sig` is its ed25519 signature.
+
+### Changed
+
+- pi-vcc 0.12.1 → 0.13.0 ([npm](https://www.npmjs.com/package/@sting8k/pi-vcc/v/0.13.0)).
+
 ## v1.8.0.261206 - 2026-12-06
 
 <!-- upstream:auto -->

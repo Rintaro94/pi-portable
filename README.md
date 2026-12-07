@@ -18,7 +18,7 @@ Download from [Releases](../../releases). Check against `SHA256SUMS`. See [CHANG
 - `update.bat` / `update.sh`: run `pi update`. `VERSION`: the release tag of the package.
 - `app/`: the official pi release for that platform, unmodified.
 - `home/.pi/agent/`: settings (`config/`), fd and rg, and the bundled plugins:
-  pi-themes, pi-droid-styling 3.0.1, pi-vcc 0.12.1, pi-cliproxyapi-provider 1.5.1.
+  pi-themes, pi-droid-styling 3.0.1, pi-vcc 0.13.0, pi-cliproxyapi-provider 1.5.1.
 
 On Linux/macOS extract with `tar xzf` so executable bits are kept. See `package/README.windows.txt` and `package/README.unix.txt` (shipped as `README.txt`) for end-user notes and limits.
 
