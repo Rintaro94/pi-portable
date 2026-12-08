@@ -27,7 +27,7 @@ rg@darwin-arm64 https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/r
 # plugins and the pi-ai copy used by cliproxyapi (platform independent)
 pi-themes.tgz https://codeload.github.com/sting8k/pi-themes/tar.gz/9df900d148a8c910992c205c7e924485f680309e sha256:5958918cfa9ac43075df7ad4f1312ea08cc13ed7b001d0a54bab6f10e3c55e9b
 pi-droid-styling.tgz https://registry.npmjs.org/@sting8k/pi-droid-styling/-/pi-droid-styling-3.0.1.tgz sha512-uU/G0QkHpdnuIKsmpsvb7OPdC+LPZ5zryUNSMaySYxmG/OgkjD7sDHjbc+rW+aqiGv3kLUR6apLf9WyoTSEK8g==
-pi-vcc.tgz https://registry.npmjs.org/@sting8k/pi-vcc/-/pi-vcc-0.12.1.tgz sha512-h4E6H9YZfb3nTR+Ss7H7bwMYhaGgfZna+9wg5FEBHjnqzv8qtzSJup2J7FznCDjYsNkd1M5qyj4CkHjImiBxDg==
+pi-vcc.tgz https://registry.npmjs.org/@sting8k/pi-vcc/-/pi-vcc-0.13.0.tgz sha512-u+MmHXnXdEBR4zGRsFskeMW1TThzi9V+LEzHWB5PFeLVq6BdOYQYA7QQvbp5EfKy3do27cpb5RqMGB5fRbCKNQ==
 pi-cliproxyapi-provider.tgz https://registry.npmjs.org/@router-for-me/pi-cliproxyapi-provider/-/pi-cliproxyapi-provider-1.5.1.tgz sha512-XvUWRCtsyX0IElfYwQKHv/Ae7aEGhFypoeVqDXFMF/UbT9vHpT1/dUXDbQwgvFujB6wVYeI0WoJqtqLtEltPbg==
 pi-ai.tgz https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.8.0.tgz sha512-piJgd8RcoF4AmGB2wHXdefCa7ERua9bgnTZTTJNaEfgiTt8Q3mAcvVWSavEk43/S9WG58lK8O36RTJty6EFUDw==
 pi-telemetry.tgz https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.8.0.tgz sha512-jqDSA1DXSS7zBdXQGZENjqbs9aG0ph4uqjuCzcYqPmYBUJiAontFUvjTH44MCb4TdHrf4JsjAg+v5Jh6MSDTjA==
