@@ -1,4 +1,4 @@
-Pi Portable (pi 1.8.0, Linux / macOS)
+Pi Portable (pi 1.9.1, Linux / macOS)
 =====================================
 
 Run
