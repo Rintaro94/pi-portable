@@ -1,4 +1,4 @@
-Pi Portable (pi 1.8.0, Windows x64)
+Pi Portable (pi 1.10.0, Windows x64)
 ====================================
 
 Chay
