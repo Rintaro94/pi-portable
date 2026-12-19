@@ -28,7 +28,7 @@ rg@darwin-arm64 https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/r
 pi-themes.tgz https://codeload.github.com/sting8k/pi-themes/tar.gz/9df900d148a8c910992c205c7e924485f680309e sha256:5958918cfa9ac43075df7ad4f1312ea08cc13ed7b001d0a54bab6f10e3c55e9b
 pi-droid-styling.tgz https://registry.npmjs.org/@sting8k/pi-droid-styling/-/pi-droid-styling-3.0.1.tgz sha512-uU/G0QkHpdnuIKsmpsvb7OPdC+LPZ5zryUNSMaySYxmG/OgkjD7sDHjbc+rW+aqiGv3kLUR6apLf9WyoTSEK8g==
 pi-vcc.tgz https://registry.npmjs.org/@sting8k/pi-vcc/-/pi-vcc-0.13.1.tgz sha512-Uqn3wKZchhXTjKfObex2k9et2PL1DT7GYdDBHtrO8LqWOXd7pZoHxNmsalYUFxKLDCX/hwDzEC4Ja0Zs5wjC/A==
-pi-cliproxyapi-provider.tgz https://registry.npmjs.org/@router-for-me/pi-cliproxyapi-provider/-/pi-cliproxyapi-provider-1.5.2.tgz sha512-FReoDZTBnNYConvX8ZG8WUEK7kebQay0Pa+CTr+N9h4hKKhDID/L7TGSlPlC9nJd8MBxybSEBfSFYxElH0ldIQ==
+pi-cliproxyapi-provider.tgz https://registry.npmjs.org/@router-for-me/pi-cliproxyapi-provider/-/pi-cliproxyapi-provider-1.5.3.tgz sha512-ZCe9emptgRHp7DYgmdYbxl2ZNUBP/oCu1w/V1jb8gP2vpNIfb06C/f32BECkaPI2MZkS+yx7j/FfN00rLNg4aQ==
 pi-ai.tgz https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.10.0.tgz sha512-hLqgzg3X5kNHgNAHo38LX/er0U3nDpsoO/bWRpGu79LcHzXv95oN1kuGx3xJBBIOu4TdEWhbZ0os2Bz7DEon8g==
 pi-telemetry.tgz https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.10.0.tgz sha512-70R8gy/oSRns1e58w1JJQiQjOtWcUdd7+uw5JJmtwRXkPZRsQGsJsmrZVs2qzlzadUKv8eNS9H7E4odUTXIqHw==
 partial-json.tgz https://registry.npmjs.org/partial-json/-/partial-json-0.1.7.tgz sha512-Njv/59hHaokb/hRUjce3Hdv12wd60MtM9Z5Olmn+nehe0QDAsRtRbJPvJ0Z91TusF0SuZRIvnM+S4l6EIP8leA==
