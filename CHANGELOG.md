@@ -2,7 +2,7 @@
 
 Releases are tagged `vX.Y.Z.YYMMDD`: the pi version they ship, then the build date (UTC). A new pi version changes `X.Y.Z`; updates to plugins, packaging or the launcher only change the date. Releases before v1.5.0.261110 used `vX.Y.Z-N`.
 
-## v1.10.0.261215 - 2026-12-15
+## v1.11.0.261225 - 2026-12-25
 
 <!-- upstream:auto -->
 Updates the bundled components. Existing installs (v1.5.0.261110 or later) can run `pi update` (Windows: `update.bat`, Linux and macOS: `update.sh`).
@@ -21,11 +21,11 @@ Check downloads against `SHA256SUMS`. `SHA256SUMS.sig` is its ed25519 signature.
 
 ### Changed
 
-- pi 1.8.0 → 1.10.0 ([release notes](https://github.com/earendil-works/pi/releases/tag/v1.10.0)).
-- pi-vcc 0.13.0 → 0.13.1 ([npm](https://www.npmjs.com/package/@sting8k/pi-vcc/v/0.13.1)).
-- pi-cliproxyapi-provider 1.5.1 → 1.5.2 ([npm](https://www.npmjs.com/package/@router-for-me/pi-cliproxyapi-provider/v/1.5.2)).
-- pi-ai (copy used by pi-cliproxyapi-provider) 1.8.0 → 1.10.0 ([npm](https://www.npmjs.com/package/@earendil-works/pi-ai/v/1.10.0)).
-- pi-telemetry 1.8.0 → 1.10.0 (needed by pi-ai) ([npm](https://www.npmjs.com/package/@earendil-works/pi-telemetry/v/1.10.0)).
+- pi 1.8.0 → 1.11.0 ([release notes](https://github.com/earendil-works/pi/releases/tag/v1.11.0)).
+- pi-vcc 0.13.0 → 0.13.2 ([npm](https://www.npmjs.com/package/@sting8k/pi-vcc/v/0.13.2)).
+- pi-cliproxyapi-provider 1.5.1 → 1.5.3 ([npm](https://www.npmjs.com/package/@router-for-me/pi-cliproxyapi-provider/v/1.5.3)).
+- pi-ai (copy used by pi-cliproxyapi-provider) 1.8.0 → 1.11.0 ([npm](https://www.npmjs.com/package/@earendil-works/pi-ai/v/1.11.0)).
+- pi-telemetry 1.8.0 → 1.11.0 (needed by pi-ai) ([npm](https://www.npmjs.com/package/@earendil-works/pi-telemetry/v/1.11.0)).
 
 ## v1.8.0.261207 - 2026-12-07
 
