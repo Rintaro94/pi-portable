@@ -4,11 +4,11 @@
 # (windows-x64, linux-x64, linux-arm64, darwin-x64, darwin-arm64).
 
 # pi
-pi@windows-x64 https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-x64.zip sha256:ebfb395df6253aebf410f1efb27c8bc763d126b525f6a6b0adef6b952e5761cb
-pi@linux-x64 https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x64.tar.gz sha256:9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82
-pi@linux-arm64 https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-arm64.tar.gz sha256:8a481b3a167f8442813e2263b1f6025a99480ac39b1d02f841b4627a8b2aaaba
-pi@darwin-x64 https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz sha256:ef00212bb6347f81c9c0ab1fde4d07ba958ffb26078e07e6c6202ab1907fe4e6
-pi@darwin-arm64 https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz sha256:f62b267c3f5a47b5cf2c560f883b599f530be1729e5a33b4df4769e9b32b1f8f
+pi@windows-x64 https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip sha256:551ef784e8cb1e9ad72fe0ba266302072517794e695db2463c1b6f5a39115811
+pi@linux-x64 https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-x64.tar.gz sha256:347e2f9f2a33eca08b60587e227ea9262772bf1f344708a9b7fc31f7d2bcb6ba
+pi@linux-arm64 https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-arm64.tar.gz sha256:d13dfb0ea87bbac2b740b7a290e44aeded314aef8376a709cb01254528186ca9
+pi@darwin-x64 https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-x64.tar.gz sha256:7a3dd4a2cc6ff92cca33553004b7137ed085c014eb6df0e902f9d0fe046f72ef
+pi@darwin-arm64 https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-darwin-arm64.tar.gz sha256:44628583b354ea6ed3652befc8fbedffdea637086cd845d2e10e8347f2436621
 
 # fd
 fd@windows-x64 https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip sha256:7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6
@@ -27,8 +27,8 @@ rg@darwin-arm64 https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/r
 # plugins and the pi-ai copy used by cliproxyapi (platform independent)
 pi-themes.tgz https://codeload.github.com/sting8k/pi-themes/tar.gz/9df900d148a8c910992c205c7e924485f680309e sha256:5958918cfa9ac43075df7ad4f1312ea08cc13ed7b001d0a54bab6f10e3c55e9b
 pi-droid-styling.tgz https://registry.npmjs.org/@sting8k/pi-droid-styling/-/pi-droid-styling-3.0.1.tgz sha512-uU/G0QkHpdnuIKsmpsvb7OPdC+LPZ5zryUNSMaySYxmG/OgkjD7sDHjbc+rW+aqiGv3kLUR6apLf9WyoTSEK8g==
-pi-vcc.tgz https://registry.npmjs.org/@sting8k/pi-vcc/-/pi-vcc-0.13.1.tgz sha512-Uqn3wKZchhXTjKfObex2k9et2PL1DT7GYdDBHtrO8LqWOXd7pZoHxNmsalYUFxKLDCX/hwDzEC4Ja0Zs5wjC/A==
-pi-cliproxyapi-provider.tgz https://registry.npmjs.org/@router-for-me/pi-cliproxyapi-provider/-/pi-cliproxyapi-provider-1.5.2.tgz sha512-FReoDZTBnNYConvX8ZG8WUEK7kebQay0Pa+CTr+N9h4hKKhDID/L7TGSlPlC9nJd8MBxybSEBfSFYxElH0ldIQ==
-pi-ai.tgz https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.10.0.tgz sha512-hLqgzg3X5kNHgNAHo38LX/er0U3nDpsoO/bWRpGu79LcHzXv95oN1kuGx3xJBBIOu4TdEWhbZ0os2Bz7DEon8g==
-pi-telemetry.tgz https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.10.0.tgz sha512-70R8gy/oSRns1e58w1JJQiQjOtWcUdd7+uw5JJmtwRXkPZRsQGsJsmrZVs2qzlzadUKv8eNS9H7E4odUTXIqHw==
+pi-vcc.tgz https://registry.npmjs.org/@sting8k/pi-vcc/-/pi-vcc-0.13.2.tgz sha512-7VvWHoSMKM0miQINmD/hpza0YmIJu5keBrQ2HumlGNZf34lmANMoDB5COcCEU/Tk6fGc5eTjSPnMma2pHkzwPQ==
+pi-cliproxyapi-provider.tgz https://registry.npmjs.org/@router-for-me/pi-cliproxyapi-provider/-/pi-cliproxyapi-provider-1.5.3.tgz sha512-ZCe9emptgRHp7DYgmdYbxl2ZNUBP/oCu1w/V1jb8gP2vpNIfb06C/f32BECkaPI2MZkS+yx7j/FfN00rLNg4aQ==
+pi-ai.tgz https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.11.0.tgz sha512-6quCF6jSNXafeD/zgE7rZR8dahTE31w+UQ4WRCzCxqi3Yuzv3dZrtDbmuwV/QfgCWxUJktvwAGWCRYfvbClyjQ==
+pi-telemetry.tgz https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.11.0.tgz sha512-vMX/Y+T+M55ei6l8P5VSteFDLsUHCiAV9CuBob3+H9vTXfDNbABao8qZxTtc+hPMqT+i90A/BuwH5B/DEfqDfg==
 partial-json.tgz https://registry.npmjs.org/partial-json/-/partial-json-0.1.7.tgz sha512-Njv/59hHaokb/hRUjce3Hdv12wd60MtM9Z5Olmn+nehe0QDAsRtRbJPvJ0Z91TusF0SuZRIvnM+S4l6EIP8leA==
