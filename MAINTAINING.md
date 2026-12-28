@@ -157,6 +157,13 @@ Sau khi đổi version plugin:
 
 CI tự chạy các bước cơ bản dưới đây (job `smoke`) trên Windows, Linux x64, Linux arm64 và macOS arm64. macOS Intel (`darwin-x64`) không được chạy thử trên CI, chỉ được build. Xem tab Actions phải xanh hết.
 
+Lưu ý khi sửa CI:
+- Windows dùng `pwsh` + `Expand-Archive` để giải nén và PowerShell để smoke test. Không phụ thuộc `unzip`/`grep` của Git Bash trên runner Windows; bộ công cụ có thể thay đổi khi GitHub cập nhật image. Exit 127 ở `Extract` là lỗi môi trường/lệnh, không phải lỗi load pi.
+- `build.yml` bỏ qua sự kiện PR khi chỉ đổi sáu file metadata mà `upstream.py` tạo (`sources.lock`, `config/settings.json`, `CHANGELOG.md`, `README.md`, `package/README.unix.txt`, `package/README.windows.txt`). Nhánh bot đã được build + smoke test theo SHA trong `upstream.yml`, không cần thêm một run PR bị kẹt duyệt. PR có thay đổi code/workflow vẫn chạy; PR sửa metadata bằng tay cần Actions → build → Run workflow, chọn nhánh PR. Push/merge lên `main` vẫn luôn build lại trước khi release.
+- Job tạo PR báo riêng bước `Require successful build and smoke tests` nếu build đỏ; không đánh đồng với lỗi `gh pr create/edit`. Không dùng `continue-on-error` cho build/smoke và không bỏ cổng Approve của environment `release`.
+- Khi đọc trạng thái GitHub qua API, dừng khi gặp 403/rate limit; không poll lặp lại đến hết hạn. Run cũ không tự xanh sau khi sửa workflow: xem run mới trên commit đã sửa.
+
+
 Kiểm tra thủ công một bản (ví dụ Linux, chạy trên filesystem Linux, không qua `/mnt/<ổ>`):
 
 ```bash

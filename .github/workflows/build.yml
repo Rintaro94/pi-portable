@@ -5,6 +5,17 @@ name: build
 # It never sees the signing key.
 on:
   pull_request:
+    # These are exactly the files changed by upstream.py. That workflow already
+    # builds its pinned commit before opening the PR; do not queue a duplicate
+    # bot PR run that can expire waiting for approval. Mixed/code PRs still run.
+    # Manual changes limited to these files: run build via workflow_dispatch.
+    paths-ignore:
+      - sources.lock
+      - config/settings.json
+      - CHANGELOG.md
+      - README.md
+      - package/README.unix.txt
+      - package/README.windows.txt
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -23,8 +34,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
 
@@ -32,7 +44,7 @@ jobs:
         if: inputs.version != '' && inputs.version != 'dev'
         run: python3 scripts/release-notes.py "${{ inputs.version }}" > /dev/null
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: launcher/go.mod
           cache: false
@@ -44,7 +56,11 @@ jobs:
             GOOS=${t%/*} GOARCH=${t#*/} go vet ./...
           done
 
-      - uses: actions/cache@v4
+      - name: Test launcher
+        working-directory: launcher
+        run: go test ./...
+
+      - uses: actions/cache@v6.1.0
         with:
           path: .work/dl
           key: sources-${{ hashFiles('sources.lock') }}
@@ -54,7 +70,7 @@ jobs:
           VERSION: ${{ inputs.version || 'dev' }}
         run: bash scripts/build.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: PiPortable
           path: |
@@ -76,25 +92,67 @@ jobs:
           - { target: linux-arm64, os: ubuntu-24.04-arm }
           - { target: darwin-arm64, os: macos-15 }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: PiPortable
           path: dist
 
-      - name: Extract
+      - name: Extract (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          mkdir -p t && cd t
-          if [ "${{ matrix.target }}" = windows-x64 ]; then
-            unzip -q ../dist/PiPortable-windows-x64.zip
-          else
-            tar xzf ../dist/PiPortable-${{ matrix.target }}.tar.gz
-          fi
+          Expand-Archive -LiteralPath dist/PiPortable-windows-x64.zip -DestinationPath t
+          foreach ($file in @('pi.exe', 'app/pi.exe', 'home/.pi/agent/settings.json', 'VERSION', 'update.bat')) {
+            if (-not (Test-Path -LiteralPath "t/PiPortable/$file" -PathType Leaf)) {
+              throw "Package is missing $file"
+            }
+          }
 
-      - name: Smoke test
+      - name: Extract (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p t
+          tar xzf dist/PiPortable-${{ matrix.target }}.tar.gz -C t
+
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: t/PiPortable
+        run: |
+          # Native exit codes are checked explicitly (install must fail).
+          $PSNativeCommandUseErrorActionPreference = $false
+          $version = & .\pi.exe --version
+          if ($LASTEXITCODE -ne 0) { throw 'pi --version failed' }
+          $version | Tee-Object -FilePath version.txt
+          if (($version | Out-String).Trim() -notmatch '^1\.[0-9]+\.[0-9]+$') {
+            throw 'Unexpected pi version'
+          }
+          $packages = @(& .\pi.exe list)
+          if ($LASTEXITCODE -ne 0) { throw 'pi list failed' }
+          $packages | Tee-Object -FilePath list.txt
+          if (@($packages | Where-Object { $_ -match '^  \./' }).Count -ne 4) {
+            throw 'Expected four bundled packages'
+          }
+          & .\pi.exe install npm:nothing
+          if ($LASTEXITCODE -ne 1) { throw 'install was not blocked with exit code 1' }
+          $models = @(& .\pi.exe --offline --list-models 2>&1)
+          if ($LASTEXITCODE -ne 0) { throw 'pi --offline --list-models failed' }
+          $models | Tee-Object -FilePath models.txt
+          if ($models -match 'failed to load extension') { throw 'Extension failed to load' }
+          if (-not (Test-Path 'tmp/pi-cliproxyapi-provider/openai-codex-responses-cpa-*.mjs')) {
+            throw 'Missing cliproxyapi Codex patch'
+          }
+          Get-Content VERSION
+          if (-not (Test-Path update.bat -PathType Leaf)) { throw 'Missing update.bat' }
+          exit 0
+
+      - name: Smoke test (Unix)
+        if: runner.os != 'Windows'
         working-directory: t/PiPortable
         run: |
           set -x
@@ -107,5 +165,5 @@ jobs:
           ! grep -qi 'failed to load extension' models.txt
           ls tmp/pi-cliproxyapi-provider/openai-codex-responses-cpa-*.mjs
           cat VERSION
-          if [ "${{ matrix.target }}" = windows-x64 ]; then ls update.bat; else test -x update.sh; fi
+          test -x update.sh
 

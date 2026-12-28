@@ -30,7 +30,7 @@ jobs:
       tag: ${{ steps.update.outputs.tag }}
       sha: ${{ steps.push.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0   # tags, to compare with the last release
 
@@ -41,7 +41,7 @@ jobs:
           python3 scripts/upstream.py update --summary summary.md
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: upstream-summary
           path: summary.md
@@ -77,7 +77,7 @@ jobs:
       TAG: ${{ needs.check.outputs.tag }}
       BUILD: ${{ needs.build.result }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: upstream-summary
 
@@ -108,4 +108,11 @@ jobs:
           else
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "$title" --body-file body.md
           fi
-          [ "$BUILD" = success ]
+
+      # A failed smoke test must keep the workflow red, but should not be
+      # misreported as failure to create/update a PR.
+      - name: Require successful build and smoke tests
+        if: always() && needs.build.result != 'success'
+        run: |
+          echo "::error::Build/smoke result: $BUILD. See the build jobs; do not merge this PR."
+          exit 1
